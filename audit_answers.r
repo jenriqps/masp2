@@ -213,7 +213,7 @@ start <- proc.time()
 # Sufficiency of the reserves
 # Simulations
 # Number of simulations
-n_sim <- 601000
+n_sim <- 1000000
 # Simulate the future lifetime of the insured at time t using the Experience mortality table # nolint
 # x_base is the age of the insured at the base date, which is the starting point of the simulation # nolint
 # Every row is a policyholder and every column is a simulation # nolint
