@@ -7,33 +7,20 @@
 # Download and load the required packages
 options(repos = c(CRAN = "https://cloud.r-project.org/"))
 
-if (!require("lifecontingencies", quietly = TRUE)) {
-  install.packages("lifecontingencies")
-  library("lifecontingencies")
+packages <- c(
+  "lifecontingencies",
+  "this.path",
+  "dplyr",
+  "readxl",
+  "lubridate"
+)
+
+for (pkg in packages) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages(pkg)
+  }
+  library(pkg, character.only = TRUE)
 }
-
-if (!require("this.path", quietly = TRUE)) {
-  install.packages("this.path")
-  library("this.path")
-}
-
-if (!require("dplyr", quietly = TRUE)) {
-  install.packages("dplyr")
-  library("dplyr")
-}
-
-if (!require("readxl", quietly = TRUE)) {
-  install.packages("readxl")
-  library("readxl")
-}
-
-if (!require("lubridate", quietly = TRUE)) {
-  install.packages("lubridate")
-  library("lubridate")
-}
-
-
-
 
 # Path of this file and the input files
 path <- dirname(this.path::this.path())
@@ -213,7 +200,7 @@ start <- proc.time()
 # Sufficiency of the reserves
 # Simulations
 # Number of simulations
-n_sim <- 1000000
+n_sim <- 100000
 # Simulate the future lifetime of the insured at time t using the Experience mortality table # nolint
 # x_base is the age of the insured at the base date, which is the starting point of the simulation # nolint
 # Every row is a policyholder and every column is a simulation # nolint
@@ -230,7 +217,7 @@ hist(sim_pv_totloss_t, breaks = 50, main = "Distribution of the present value of
 # Probability of lossing more than the total reserves
 count <- sum(sim_pv_totloss_t > tot_res)
 prob_loss <- count / n_sim
-print(paste0("Probability of losing more than the total reserves: ", round(prob_loss, 6)))
+print(paste0("Probability of losing more than the total reserves: ", round(prob_loss, 6))) # nolint
 
 # Write the results in a csv file
 # write.table(sim_pv_totloss_t, file = paste0(path, "/sim_pv_totloss_t.csv"), sep = ",", row.names = FALSE, col.names = TRUE, quote=TRUE) # nolint
